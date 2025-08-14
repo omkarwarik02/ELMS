@@ -1,0 +1,43 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: black;
+}
+
+.title {
+  color: white;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.card {
+  padding: 2rem;
+  border-radius: 1rem;
+  background-color: #004ff9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  
+}
+.flex{
+    margin-bottom: 2rem;
+}
+password{
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+.buttons{
+  display: flex;
+  align-items: center;
+  padding-left: 10%;
+  
+}
+.login{
+  margin-right: 1rem;
+  margin-left: 0rem;
+}
+.signup{
+  margin-left: 1rem;
+}

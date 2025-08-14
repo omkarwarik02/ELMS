@@ -1,0 +1,62 @@
+<p-toast></p-toast>
+<div class="container">
+  <h1 class="title">Login</h1>
+  <div class="card">
+    <form
+      [formGroup]="loginForm"
+      (ngSubmit)="onSubmit()"
+      class="flex flex-col gap-4 w-full sm:w-56"
+    >
+      <!-- Email Field -->
+      <div class="flex flex-col gap-1">
+        <input
+          pInputText
+          type="email"
+          placeholder="Email"
+          formControlName="emailId"
+        />
+        <p-message
+          severity="error"
+          size="small"
+          variant="simple"
+          [hidden]="!(isInvalid('emailId') && loginForm.get('emailId')?.errors?.['required'])"
+        >
+          Email is required.
+        </p-message>
+        <p-message
+          severity="error"
+          size="small"
+          variant="simple"
+          [hidden]="!(isInvalid('emailId') && loginForm.get('emailId')?.errors?.['email'])"
+        >
+          Please enter a valid email.
+        </p-message>
+      </div>
+
+      <!-- Password Field -->
+      <div class="password flex flex-col gap-1">
+        <p-password
+          placeholder="Password"
+          formControlName="password"
+          [feedback]="false"
+          autocomplete="off"
+        ></p-password>
+        <p-message
+          severity="error"
+          size="small"
+          variant="simple"
+          [hidden]="!isInvalid('password')"
+        >
+          Password is required.
+        </p-message>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="buttons">
+        <div class="login">
+          <button pButton type="submit">LogIn</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

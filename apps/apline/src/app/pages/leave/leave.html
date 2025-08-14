@@ -1,0 +1,91 @@
+<div class="card">
+  <!-- Toast component for messages -->
+  <p-toast></p-toast>
+
+  <div class="flex justify-content-between align-items-center mb-4">
+    <h3>Leave Management</h3>
+    <!-- The Add Leave button is placed outside the tabs so it's always visible -->
+    <p-button
+      label="Add Leave"
+      icon="pi pi-plus"
+      (click)="showAddDialog()"
+      class="p-button-sm"
+    ></p-button>
+  </div>
+
+  <!-- Personal Leave Requests Table -->
+  <p-table [value]="leaveobj" [paginator]="true" [rows]="5" showGridlines [loading]="loadingLeaves">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>From</th>
+        <th>To</th>
+        <th>Days</th>
+        <th>Type</th>
+        <th>Details</th>
+        <th>Approved</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-leave>
+      <tr>
+        <td>{{ leave.fromDate }}</td>
+        <td>{{ leave.toDate }}</td>
+        <td>{{ leave.noOfDays }}</td>
+        <td>{{ leave.leaveType }}</td>
+        <td>{{ leave.details }}</td>
+        <td>
+          <p-tag severity="{{ leave.isApproved ? 'success' : 'danger' }}">
+            {{ leave.isApproved ? 'Yes' : 'No' }}
+          </p-tag>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="6">No leave requests found.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <!-- Add Leave Dialog -->
+  <p-dialog
+    [(visible)]="addLeaveDialogVisible"
+    [modal]="true"
+    header="Add Leave"
+    [style]="{ width: '35rem' }"
+  >
+    <form #leaveForm="ngForm" (ngSubmit)="submitLeave()">
+      <div class="p-fluid">
+        <div class="field emid">
+          <label for="employeeId">Employee ID</label>
+          <input id="employeeId" type="number" pInputText [(ngModel)]="newLeave.employeeId" name="employeeId" disabled />
+        </div>
+        <div class="field fdate">
+          <label for="fromDate">From Date</label>
+          <input id="fromDate" type="date" pInputText [(ngModel)]="newLeave.fromDate" name="fromDate" required />
+        </div>
+        <div class="field tdate">
+          <label for="toDate">To Date</label>
+          <input id="toDate" type="date" pInputText [(ngModel)]="newLeave.toDate" name="toDate" required />
+        </div>
+        <div class="field leavetype">
+          <label for="leaveType">Leave Type</label>
+          <input id="leaveType" type="text" pInputText [(ngModel)]="newLeave.leaveType" name="leaveType" />
+        </div>
+        <div class="field detail">
+          <label for="details">Details</label>
+          <textarea id="details" pInputTextarea [(ngModel)]="newLeave.details" name="details"></textarea>
+        </div>
+        <div class="flex btns1 mt-3">
+          <p-button label="Cancel" icon="pi pi-times" (click)="addLeaveDialogVisible = false" class="p-button-text" />
+          <p-button 
+            label="Add" 
+            icon="pi pi-check" 
+            type="submit" 
+            [loading]="loadingSubmit" 
+            [disabled]="leaveForm.invalid || loadingSubmit" 
+          />
+        </div>
+      </div>
+    </form>
+  </p-dialog>
+</div>

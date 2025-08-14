@@ -1,0 +1,133 @@
+:host ::ng-deep .p-table-wrapper {
+  overflow-x: auto !important;
+  max-width: 100% !important;
+}
+
+
+
+
+.card{
+    display: flex;
+    position: relative;
+    justify-content: center;
+    margin-left: 1rem;
+    margin-top: 3rem;
+    margin-right: 1rem;
+    padding-bottom: 1rem;
+    border-color: beige;
+}
+.head{
+    background-color: cadetblue;
+}
+.loading{
+    display: block;
+    justify-content: flex-start;
+    margin-top: 30rem;
+    margin-right: 50rem;
+    
+}
+.text-right{
+    display: block;
+    
+    
+  
+}
+.show-btn{
+      display: flex;
+    justify-content: end;
+    margin-right: 2rem;
+     
+}
+
+.buttons{
+      display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.edit {      
+    display: flex;
+    justify-content: center;
+    margin-right: 1rem;
+}
+.button-group {
+  display: flex;
+  justify-content: flex-start;
+  gap: 1rem; // or 16px
+  
+}
+
+.dialog-input-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem; // adds spacing between label and input
+  margin-bottom: 3rem;
+}
+
+.dialog-input-group label {
+  font-weight: 600;
+  width: 6%; // consistent label width
+}
+
+.dialog-input-group input {
+  flex: 1;
+}
+.CS{
+  margin-top: 5rem;
+}
+.cancel-btn{
+    margin-right: 2rem;
+    margin-top: 2rem;
+}
+.save-btn{
+       margin-right: 2rem;
+    margin-top: 2rem;
+}
+.static {
+  display: block;          
+  font-size: 1rem;         
+  font-weight: 500;        
+  margin-bottom: 2rem;     
+}
+.dept-dropdown{
+  display: flex;
+  justify-content: center;
+  
+
+  
+}
+.dialog-input-group label {
+  font-weight: 600;
+  width: 6rem; // consistent label width
+}
+
+.editable-employeeid {
+  width: 100px;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.9rem;
+}
+.editable-email {
+  width: 100px;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.9rem;
+}
+.editable-contactno {
+  width: 100px;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.9rem;
+}
+.editable-deptname {
+  width: 100px;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.9rem;
+}
+.editable-role {
+  width: 100px;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.9rem;
+}
+.editable-employeename {
+  width: 100px;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.9rem;
+}
